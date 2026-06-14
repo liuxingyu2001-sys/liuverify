@@ -1,0 +1,29 @@
+name: LiuVerify
+version: ${project.version}
+main: com.liuxingyu.liuverify.LiuVerify
+api-version: '1.21'
+folia-supported: true
+author: LiuXingYu
+description: Anti-bot verification plugin for Minecraft servers
+
+depend:
+  - AuthMe
+
+softdepend: []
+
+commands:
+  liuverify:
+    description: LiuVerify main command
+    usage: /liuverify [reload|help]
+    aliases: [lv]
+
+permissions:
+  liuverify.bypass:
+    description: Bypass verification
+    default: op
+  liuverify.admin:
+    description: Admin commands
+    default: op
+  liuverify.reload:
+    description: Reload config
+    default: op

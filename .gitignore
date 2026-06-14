@@ -1,0 +1,19 @@
+# Build outputs
+/target
+/build
+/dist
+/out
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Maven
+*.class
+*.jar
+*.war
+
+# Logs
+*.log

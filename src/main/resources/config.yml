@@ -1,0 +1,32 @@
+# LiuVerify Configuration
+# 防机器人验证插件配置文件
+
+settings:
+  # 加法题目最小数字
+  min-number: 0
+  # 加法题目最大数字
+  max-number: 10
+  # 提醒间隔（秒）- 未验证玩家每隔多少秒收到一次提醒
+  reminder-interval: 5
+  # 是否每次登录都需要验证
+  # true = 每次登录都需要验证
+  # false = 只在首次登录验证（默认）
+  always-verify: false
+
+messages:
+  # 标题消息
+  title: "&6&l聊天验证"
+  # 副标题消息 {question} 会被替换为题目
+  subtitle: "&e请输入答案: &a{question}"
+  # ActionBar 消息
+  actionbar: "&e打开聊天框输入答案: {question}"
+  # BossBar 消息
+  bossbar: "&e请输入答案: {question}"
+  # 聊天栏消息
+  chat: "&a[验证] &e请输入答案: &c{question}"
+  # 验证成功消息
+  correct: "&a[验证] &a验证成功! 祝你游戏愉快!"
+  # 验证失败消息
+  wrong: "&c[验证] &c答案错误，请重试!"
+  # 已验证消息
+  already-verified: "&a[验证] &e你已经通过验证!"
