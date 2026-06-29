@@ -3,7 +3,7 @@ version: ${project.version}
 main: com.liuxingyu.liuverify.LiuVerify
 api-version: '1.21'
 folia-supported: true
-author: LiuXingYu
+author: liuxingyu2001
 description: Anti-bot verification plugin for Minecraft servers
 
 depend:
