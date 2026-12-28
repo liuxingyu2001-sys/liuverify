@@ -33,8 +33,13 @@ public class LiuVerifyCommand implements TabExecutor {
                     sender.sendMessage(ChatColor.RED + "You don't have permission!");
                     return true;
                 }
-                plugin.reload();
-                sender.sendMessage(ChatColor.GREEN + "LiuVerify configuration reloaded!");
+                try {
+                    plugin.reload();
+                    sender.sendMessage(ChatColor.GREEN + "LiuVerify configuration reloaded!");
+                } catch (IllegalStateException failure) {
+                    plugin.getLogger().log(java.util.logging.Level.SEVERE, "Reload failed", failure);
+                    sender.sendMessage(ChatColor.RED + "Could not reload verification data. Check the server log.");
+                }
                 break;
             case "clear":
                 if (!sender.hasPermission("liuverify.admin")) {
@@ -69,7 +74,10 @@ public class LiuVerifyCommand implements TabExecutor {
                 sender.sendMessage(ChatColor.YELLOW + "No verified players to clear.");
                 return;
             }
-            plugin.getDataManager().clearAll();
+            if (!plugin.getDataManager().clearAndSave()) {
+                sender.sendMessage(ChatColor.RED + "Cleared in memory only. Check verified.yml before restarting.");
+                return;
+            }
             sender.sendMessage(ChatColor.GREEN + "Cleared all verified players data! (" + count + " players)");
             plugin.getLogger().info(sender.getName() + " cleared all verified players data.");
         } else if (args.length >= 2) {
@@ -86,7 +94,10 @@ public class LiuVerifyCommand implements TabExecutor {
                 return;
             }
 
-            plugin.getDataManager().removeVerified(target.getUniqueId());
+            if (!plugin.getDataManager().removeAndSave(target.getUniqueId())) {
+                sender.sendMessage(ChatColor.RED + "Removed in memory only. Check verified.yml before restarting.");
+                return;
+            }
             sender.sendMessage(ChatColor.GREEN + "Removed " + playerName + " from verified players.");
             plugin.getLogger().info(sender.getName() + " removed " + playerName + " from verified players.");
         }

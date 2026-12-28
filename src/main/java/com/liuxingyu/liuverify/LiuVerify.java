@@ -39,10 +39,13 @@ public class LiuVerify extends JavaPlugin {
     @Override
     public void onDisable() {
         if (dataManager != null) {
-            dataManager.save();
+            dataManager.close();
         }
         if (verifyCache != null) {
             verifyCache.clear();
+        }
+        if (messageService != null) {
+            messageService.shutdown();
         }
         getLogger().info("LiuVerify has been disabled!");
     }
@@ -76,6 +79,7 @@ public class LiuVerify extends JavaPlugin {
     public void reload() {
         configManager.load();
         dataManager.load();
+        verifyManager.reload();
         getLogger().info("Configuration reloaded!");
     }
 

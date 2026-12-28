@@ -3,7 +3,6 @@ package com.liuxingyu.liuverify.listener;
 import com.liuxingyu.liuverify.LiuVerify;
 import com.liuxingyu.liuverify.manager.VerifyManager;
 import fr.xephi.authme.events.LoginEvent;
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -24,9 +23,11 @@ public class AuthMeHookListener implements Listener {
         Player player = event.getPlayer();
 
         if (verifyManager.needsVerification(player)) {
-            Bukkit.getGlobalRegionScheduler().runDelayed(plugin, task -> {
-                verifyManager.startVerification(player);
-            }, 20L);
+            player.getScheduler().runDelayed(plugin, task -> {
+                if (player.isOnline() && verifyManager.needsVerification(player)) {
+                    verifyManager.startVerification(player);
+                }
+            }, null, 20L);
         }
     }
 }

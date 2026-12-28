@@ -2,7 +2,6 @@ package com.liuxingyu.liuverify.listener;
 
 import com.liuxingyu.liuverify.LiuVerify;
 import com.liuxingyu.liuverify.manager.VerifyManager;
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -23,7 +22,8 @@ public class PlayerChatListener implements Listener {
     public void onPlayerChat(AsyncPlayerChatEvent event) {
         Player player = event.getPlayer();
 
-        if (!verifyManager.isInVerification(player)) {
+        var challenge = plugin.getVerifyCache().current(player.getUniqueId());
+        if (challenge == null) {
             return;
         }
 
@@ -31,12 +31,14 @@ public class PlayerChatListener implements Listener {
 
         String message = event.getMessage();
 
-        if (verifyManager.checkAnswer(player, message)) {
-            Bukkit.getGlobalRegionScheduler().run(plugin, task -> {
+        player.getScheduler().run(plugin, task -> {
+            // 即使新题目内容相同，排队中的聊天也只能回答当时那一轮。
+            if (!player.isOnline() || plugin.getVerifyCache().current(player.getUniqueId()) != challenge) return;
+            if (verifyManager.checkAnswer(player, message)) {
                 verifyManager.onVerifySuccess(player);
-            });
-        } else {
-            verifyManager.onVerifyFail(player);
-        }
+            } else {
+                verifyManager.onVerifyFail(player);
+            }
+        }, null);
     }
 }

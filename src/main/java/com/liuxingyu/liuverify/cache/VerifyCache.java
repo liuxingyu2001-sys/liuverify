@@ -6,42 +6,41 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class VerifyCache {
 
-    private final Map<UUID, Integer> playerAnswers;
-    private final Map<UUID, String> playerQuestions;
+    public record Challenge(String question, int answer) {}
 
-    public VerifyCache() {
-        this.playerAnswers = new ConcurrentHashMap<>();
-        this.playerQuestions = new ConcurrentHashMap<>();
+    private final Map<UUID, Challenge> challenges = new ConcurrentHashMap<>();
+
+    public Challenge current(UUID uuid) {
+        return challenges.get(uuid);
     }
 
     public void setPlayerVerifyData(UUID uuid, String question, int answer) {
-        playerQuestions.put(uuid, question);
-        playerAnswers.put(uuid, answer);
+        challenges.put(uuid, new Challenge(question, answer));
     }
 
     public Integer getPlayerAnswer(UUID uuid) {
-        return playerAnswers.get(uuid);
+        Challenge challenge = current(uuid);
+        return challenge == null ? null : challenge.answer();
     }
 
     public String getPlayerQuestion(UUID uuid) {
-        return playerQuestions.get(uuid);
+        Challenge challenge = current(uuid);
+        return challenge == null ? null : challenge.question();
     }
 
     public boolean hasVerifyData(UUID uuid) {
-        return playerAnswers.containsKey(uuid);
+        return challenges.containsKey(uuid);
     }
 
     public void removePlayerData(UUID uuid) {
-        playerAnswers.remove(uuid);
-        playerQuestions.remove(uuid);
+        challenges.remove(uuid);
     }
 
     public void clear() {
-        playerAnswers.clear();
-        playerQuestions.clear();
+        challenges.clear();
     }
 
     public int size() {
-        return playerAnswers.size();
+        return challenges.size();
     }
 }

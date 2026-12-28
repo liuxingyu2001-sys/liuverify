@@ -66,15 +66,15 @@ public class MessageService {
     private void startReminder(Player player, String question) {
         stopReminder(player);
 
-        long interval = configManager.getReminderInterval() * 20L;
-        ScheduledTask task = Bukkit.getGlobalRegionScheduler().runAtFixedRate(plugin, scheduledTask -> {
+        long interval = Math.max(1L, configManager.getReminderInterval() * 20L);
+        ScheduledTask task = player.getScheduler().runAtFixedRate(plugin, scheduledTask -> {
             if (player.isOnline() && plugin.getVerifyCache().hasVerifyData(player.getUniqueId())) {
                 sendTitle(player, question);
                 sendActionBar(player, question);
             }
-        }, interval, interval);
+        }, null, interval, interval);
 
-        reminderTasks.put(player.getUniqueId(), task);
+        if (task != null) reminderTasks.put(player.getUniqueId(), task);
     }
 
     public void stopReminder(Player player) {
@@ -94,6 +94,13 @@ public class MessageService {
     public void clearPlayerData(Player player) {
         stopReminder(player);
         removeBossBar(player);
+    }
+
+    public void shutdown() {
+        reminderTasks.values().forEach(ScheduledTask::cancel);
+        reminderTasks.clear();
+        playerBossBars.values().forEach(BossBar::removeAll);
+        playerBossBars.clear();
     }
 
     public void sendCorrectMessage(Player player) {
